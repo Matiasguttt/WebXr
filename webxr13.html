@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Day 3 - Native Hand Grabbing</title>
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  </head>
+  <body>
+    <a-scene webxr="optionalFeatures: hand-tracking;">
+      
+      <!-- Environment & Tabletop -->
+      <a-sky color="#1d3557"></a-sky>
+      <a-plane position="0 0 -2" rotation="-90 0 0" width="6" height="6" color="#457b9d"></a-plane>
+      
+      <!-- Notice: The table is NOT grabbable so you don't accidentally pick up the furniture! -->
+      <a-box position="0 0.75 -0.5" width="1.2" height="0.05" depth="0.6" color="#a8dadc"></a-box>
+
+
+      <!-- Left & Right Hands: Add grab controls to BOTH hands -->
+      <a-entity 
+        id="leftHand" 
+        hand-tracking-controls="hand: left; modelStyle: mesh; modelColor: #360505;"
+        hand-tracking-grab-controls="hand: left;">
+      </a-entity>
+
+
+      <a-entity 
+        id="rightHand" 
+        hand-tracking-controls="hand: right; modelStyle: mesh; modelColor: #aafffb;"
+        hand-tracking-grab-controls="hand: right;">
+      </a-entity>
+
+
+      <!-- Object 1: Red Cube (Completed Example) -->
+      <a-box 
+        position="-0.25 0.85 -0.45" 
+        width="0.02" height="0.02" depth="0.02" 
+        color="black"
+        obb-collider
+        grabbable>
+      </a-box>
+
+
+        <a-box 
+        position="-0.25 0.85 -0.45" 
+        width="0.02" height="0.02" depth="0.02" 
+        color="black"
+        obb-collider
+        grabbable>
+      </a-box>
+
+
+      
+        <a-box 
+        position="-0.25 0.85 -0.45" 
+        width="0.02" height="0.02" depth="0.02" 
+        color="black"
+        obb-collider
+        grabbable>
+      </a-box>
+
+
+
+
+      
+        <a-box 
+        position="-0.25 0.85 -0.45" 
+        width="0.02" height="0.02" depth="0.02" 
+        color="black"
+        obb-collider
+        grabbable>
+      </a-box>
+
+
+
+
+
+
+      
+        <a-box 
+        position="-0.25 0.85 -0.45" 
+        width="0.02" height="0.02" depth="0.02" 
+        color="black"
+        obb-collider
+        grabbable>
+      </a-box>
+
+
+
+
+      
+        <a-box 
+        position="-0.25 0.85 -0.45" 
+        width="0.02" height="0.02" depth="0.02" 
+        color="black"
+        obb-collider
+        grabbable>
+      </a-box>
+
+
+      <!-- Object 2: Gold Sphere (Complete the missing components) -->
+      <a-sphere 
+        position="0 1.25 -0.45" 
+        radius="0.04" 
+        color="#b8e4f7"
+        obb-collider
+        grabbable>
+      </a-sphere>
+
+
+       <a-sphere 
+        position="0 1 -0.45" 
+        radius="0.06" 
+        color="#b8e4f7"
+        obb-collider
+        grabbable>
+      </a-sphere>
+
+
+       <a-sphere 
+        position="0 0.85 -0.45" 
+        radius="0.09" 
+        color="#b8e4f7"
+        obb-collider
+        grabbable>
+      </a-sphere>
+
+
+      <!-- Object 3: Green Cylinder (Complete the missing components) -->
+      <a-cylinder 
+        position="0.25 0.86 -0.45" 
+        radius="0.035" height="0.14" 
+        color="black"
+        obb-collider
+        grabbable>
+      </a-cylinder>
+
+
+       <a-cylinder 
+        position="0.25 0.86 -0.45" 
+        radius="0.05" height="0.005" 
+        color="black"
+        obb-collider
+        grabbable>
+      </a-cylinder>
+
+
+
+
+      <a-cylinder 
+        position="0.25 0.86 -0.45" 
+        radius="0.01" height="0.2" 
+        color="#2f1904"
+        obb-collider
+        grabbable>
+      </a-cylinder>
+
+
+       <a-cylinder 
+        position="0.25 0.86 -0.45" 
+        radius="0.01" height="0.2" 
+        color="#2f1904"
+        obb-collider
+        grabbable>
+      </a-cylinder>
+
+
+      
+
+
+<a-cone
+        position="0.4 0.86 -0.45" 
+        radius-top="0.001" radius-bottom="0.01" height="0.1" 
+        color="#ff7a00"
+        obb-collider
+        grabbable>
+      </a-cone>
+      
+
+
+    </a-scene>
+  </body>
+</html>
