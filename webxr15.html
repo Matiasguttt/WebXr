@@ -6,14 +6,17 @@
     <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-physics-system@v4.2.2/dist/aframe-physics-system.min.js"></script>
 
+
     <script>
       AFRAME.registerComponent('hold-physics', {
         init: function () {
           this.isGrabbed = false;
 
+
           // Check both hands every frame to see if this entity is currently grabbed
           this.leftHand = document.querySelector('#leftHand');
           this.rightHand = document.querySelector('#rightHand');
+
 
           // Configure sleep thresholds once the Cannon.js physics body is initialized
           this.el.addEventListener('body-loaded', () => {
@@ -24,12 +27,15 @@
           });
         },
 
+
         tick: function () {
           if (!this.el.body) return;
+
 
           const leftGrab = this.leftHand?.components['hand-tracking-grab-controls']?.grabbedEl;
           const rightGrab = this.rightHand?.components['hand-tracking-grab-controls']?.grabbedEl;
           const currentlyGrabbed = (leftGrab === this.el || rightGrab === this.el);
+
 
           // Transition: Just Grabbed
           if (currentlyGrabbed && !this.isGrabbed) {
@@ -41,15 +47,18 @@
             this.el.body.angularVelocity.set(0, 0, 0);
           }
 
+
           // Transition: Just Released
           if (!currentlyGrabbed && this.isGrabbed) {
             this.isGrabbed = false;
+
 
             // Sync final hand transform into CANNON body
             this.el.body.position.copy(this.el.object3D.position);
             this.el.body.quaternion.copy(this.el.object3D.quaternion);
             this.el.body.velocity.set(0, 0, 0);
             this.el.body.angularVelocity.set(0, 0, 0);
+
 
             // CANNON.Body.DYNAMIC = 1 -> Gravity takes over and recalculates inertia
             this.el.body.type = CANNON.Body.DYNAMIC;
@@ -70,68 +79,163 @@
       <a-sky color="#14213d"></a-sky>
       <a-plane position="0 0 -2" rotation="-90 0 0" width="8" height="8" color="#2b2d42" static-body></a-plane>
 
+
       <!-- Supply Table (Left/Center-Left: spans X from -0.625 to -0.075, Z from -0.775 to -0.225) -->
       <a-box position="-0.35 0.72 -0.5" width="0.55" height="0.05" depth="0.55" color="#8d99ae" static-body></a-box>
+
 
       <!-- Target Build Pedestal (Right/Center-Right) -->
       <a-box position="0.30 0.72 -0.5" width="0.45" height="0.05" depth="0.45" color="#fca311" static-body></a-box>
       <a-text value="BUILD TOWER HERE" position="0.30 0.82 -0.7" align="center" width="1.2" color="#fca311"></a-text>
 
+
       <!-- Left & Right Hands -->
       <a-entity
         id="leftHand"
-        hand-tracking-controls="hand: left; modelStyle: mesh; modelColor: #edf2f4;"
+        hand-tracking-controls="hand: left; modelStyle: mesh; modelColor: #360505;"
         hand-tracking-grab-controls="hand: left;"
       ></a-entity>
       <a-entity
         id="rightHand"
-        hand-tracking-controls="hand: right; modelStyle: mesh; modelColor: #edf2f4;"
+        hand-tracking-controls="hand: right; modelStyle: mesh; modelColor: #aafffb;"
         hand-tracking-grab-controls="hand: right;"
       ></a-entity>
+
 
       <!-- Front Row of Blocks on Supply Table -->
       <a-box
         position="-0.50 0.80 -0.35"
-        width="0.12"
-        height="0.08"
-        depth="0.12"
-        color="#e63946"
+        width="0.05"
+        height="0.05"
+        depth="0.15"
+        color="#403c02"
         obb-collider
         grabbable
         hold-physics
         dynamic-body="mass: 1.5; linearDamping: 0.4; angularDamping: 0.5;"
       ></a-box>
+
 
       <a-box
         position="-0.35 0.80 -0.35"
-        width="0.12"
-        height="0.08"
-        depth="0.12"
-        color="#457b9d"
+        width="0.05"
+        height="0.05"
+        depth="0.15"
+        color="#132703"
         obb-collider
         grabbable
         hold-physics
         dynamic-body="mass: 1.5; linearDamping: 0.4; angularDamping: 0.5;"
       ></a-box>
 
+
       <a-box
         position="-0.20 0.80 -0.35"
-        width="0.18"
+        width="0.05"
         height="0.05"
-        depth="0.06"
-        color="#2a9d8f"
+        depth="0.15"
+        color="#030f27"
         obb-collider
         grabbable
         hold-physics
         dynamic-body="mass: 1.0; linearDamping: 0.4; angularDamping: 0.5;"
       ></a-box>
 
+
       <!-- Back Row of Blocks on Supply Table 
 		Create 3 additional blocks and position on the back of the 
 		supply table. Use the existing code to help with the
 		positioning -->
 
+
+		 <a-box
+        position="-0.20 0.80 -0.5"
+        width="0.05"
+        height="0.05"
+        depth="0.15"
+        color="#765cd6"
+        obb-collider
+        grabbable
+        hold-physics
+        dynamic-body="mass: 1.0; linearDamping: 0.4; angularDamping: 0.5;"
+      ></a-box>
+
+
+
+
+		 <a-box
+        position="-0.35 0.80 -0.5"
+        width="0.05"
+        height="0.05"
+        depth="0.15"
+        color="#401902"
+        obb-collider
+        grabbable
+        hold-physics
+        dynamic-body="mass: 1.0; linearDamping: 0.4; angularDamping: 0.5;"
+      ></a-box>
+
+
+
+
+		 <a-box
+        position="-0.40 0.80 -0.5"
+        width="0.05"
+        height="0.05"
+        depth="0.15"
+        color="#250327"
+        obb-collider
+        grabbable
+        hold-physics
+        dynamic-body="mass: 1.0; linearDamping: 0.4; angularDamping: 0.5;"
+      ></a-box>
+
+
+
+
+			 <a-box
+        position="-0.20 0.85 -0.5"
+        width="0.05"
+        height="0.05"
+        depth="0.15"
+        color="#c1ffcb"
+        obb-collider
+        grabbable
+        hold-physics
+        dynamic-body="mass: 1.0; linearDamping: 0.4; angularDamping: 0.5;"
+      ></a-box>
+
+
+
+
+		 <a-box
+        position="-0.35 0.85 -0.5"
+        width="0.05"
+        height="0.05"
+        depth="0.15"
+        color="#8c6378"
+        obb-collider
+        grabbable
+        hold-physics
+        dynamic-body="mass: 1.0; linearDamping: 0.4; angularDamping: 0.5;"
+      ></a-box>
+
+
+
+
+		 <a-box
+        position="-0.40 0.85 -0.5"
+        width="0.05"
+        height="0.05"
+        depth="0.15"
+        color="#0272a4"
+        obb-collider
+        grabbable
+        hold-physics
+        dynamic-body="mass: 1.0; linearDamping: 0.4; angularDamping: 0.5;"
+      ></a-box>
+
+
     </a-scene>
   </body>
 </html>
-
