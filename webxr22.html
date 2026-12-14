@@ -2,17 +2,15 @@
 <html>
   <head>
     <meta charset="utf-8" />
-    <title>Week 2 Day 2 - Throwable Class & Paper Toss (Working Fix)</title>
+    <title>Week 2 Day 2 - Throwable Class & Paper Toss (With Backboard)</title>
     <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-physics-system@v4.2.2/dist/aframe-physics-system.min.js"></script>
-     
     <script>
       AFRAME.registerComponent('throwable', {
         schema: {
           power: { type: 'number', default: 1.5 },
           grabDistance: { type: 'number', default: 0.12 } // 12 cm pinch radius
         },
-
         init: function () {
           this.grabbingHand = null;
           this.history = [];
@@ -32,10 +30,8 @@
             });
           });
         },
-
         onPinchStarted: function (evt) {
           if (this.grabbingHand) return; // Already held
-
           const pinchPos = evt.detail.position; // World position of index-thumb pinch
           this.el.object3D.getWorldPosition(this.objPos);
 
@@ -54,13 +50,10 @@
             }
           }
         },
-
         onPinchEnded: function (evt) {
           // Only release if the hand that let go is the one holding this object
           if (this.grabbingHand !== evt.target) return;
-
           this.grabbingHand = null;
-
           this.el.object3D.getWorldPosition(this.objPos);
 
           // Sync ALL Cannon position buffers so physics never snaps back to the table
@@ -75,7 +68,6 @@
 
           this.applyThrowVelocity();
         },
-
         tick: function (time, timeDelta) {
           if (!this.grabbingHand || timeDelta === 0) return;
 
@@ -101,10 +93,8 @@
           this.history.push({ pos: targetPos.clone(), dt: timeDelta / 1000 });
           if (this.history.length > 5) this.history.shift();
         },
-
         applyThrowVelocity: function () {
           if (this.history.length < 2 || !this.el.body) return;
-
           const first = this.history[0];
           const last = this.history[this.history.length - 1];
           const totalTime = this.history.slice(1).reduce((sum, item) => sum + item.dt, 0);
@@ -114,7 +104,6 @@
               .subVectors(last.pos, first.pos)
               .divideScalar(totalTime)
               .multiplyScalar(this.data.power);
-
             this.el.body.velocity.set(velocity.x, velocity.y, velocity.z);
           }
         }
@@ -125,33 +114,40 @@
     <a-scene webxr="optionalFeatures: hand-tracking;" physics="gravity: -9.8; restitution: 0.25;">
       <a-sky color="#1b263b"></a-sky>
       <a-plane position="0 0 -2" rotation="-90 0 0" width="8" height="8" color="#415a77" static-body></a-plane>
-      
+
       <!-- Desk -->
       <a-box position="0 0.72 -0.45" width="1.0" height="0.05" depth="0.5" color="#778da9" static-body></a-box>
 
-      <!-- Hands (Only hand-tracking-controls is needed now!) -->
-      <a-entity id="leftHand" hand-tracking-controls="hand: left; modelStyle: mesh; modelColor: #f1faee;"></a-entity>
-      <a-entity id="rightHand" hand-tracking-controls="hand: right; modelStyle: mesh; modelColor: #f1faee;"></a-entity>
-
-      <!-- Throwable Paper Balls (Removed `grabbable` and `obb-collider` so nothing resets position) -->
-      <a-dodecahedron position="-0.2 0.85 -0.42" radius="0.055" color="#f8f9fa"
-                      throwable="power: 1.5" dynamic-body="shape: sphere; mass: 0.2;"></a-dodecahedron>
+      <!-- Hands -->
       
-      <a-dodecahedron position="0 0.85 -0.42" radius="0.055" color="#e9ecef"
-                      throwable="power: 1.5" dynamic-body="shape: sphere; mass: 0.2;"></a-dodecahedron>
+      
 
-      <a-dodecahedron position="0.2 0.85 -0.42" radius="0.055" color="#dee2e6"
-                      throwable="power: 1.5" dynamic-body="shape: sphere; mass: 0.2;"></a-dodecahedron>
+      <!-- Throwable Paper Balls -->
+      <a-dodecahedron position="-0.2 0.85 -0.42" radius="0.055" color="#f8f9fa" throwable="power: 1.5" dynamic-body="shape: sphere; mass: 0.2;"></a-dodecahedron>
+      <a-dodecahedron position="0 0.85 -0.42" radius="0.055" color="#e9ecef" throwable="power: 1.5" dynamic-body="shape: sphere; mass: 0.2;"></a-dodecahedron>
+      <a-dodecahedron position="0.2 0.85 -0.42" radius="0.055" color="#dee2e6" throwable="power: 1.5" dynamic-body="shape: sphere; mass: 0.2;"></a-dodecahedron>
 
-      <!-- Hollow Trash Can at z = -1.6 -->
-      <a-entity id="trashCan" position="0 0 -1.6">
+      <!-- Hollow Trash Can with Hollow Backboard at z = -1.6 -->
+      
+        <!-- Base & Walls -->
         <a-box position="0 0.02 0" width="0.4" height="0.04" depth="0.4" color="#2b2d42" static-body></a-box>
         <a-box position="-0.19 0.22 0" width="0.02" height="0.4" depth="0.4" color="#ef233c" static-body></a-box>
         <a-box position="0.19 0.22 0" width="0.02" height="0.4" depth="0.4" color="#ef233c" static-body></a-box>
         <a-box position="0 0.22 -0.19" width="0.4" height="0.4" depth="0.02" color="#d90429" static-body></a-box>
         <a-box position="0 0.22 0.19" width="0.4" height="0.4" depth="0.02" color="#d90429" static-body></a-box>
-      </a-entity>
+
+        <!-- Small Hollow Backboard (0.46m wide x 0.34m tall, mounted above back wall) -->
+        
+          <!-- Top Bar -->
+          <a-box position="0 0.15 0" width="0.46" height="0.04" depth="0.02" color="#f1faee" static-body></a-box>
+          <!-- Bottom Bar -->
+          <a-box position="0 -0.15 0" width="0.46" height="0.04" depth="0.02" color="#f1faee" static-body></a-box>
+          <!-- Left Bar -->
+          <a-box position="-0.21 0 0" width="0.04" height="0.26" depth="0.02" color="#f1faee" static-body></a-box>
+          <!-- Right Bar -->
+          <a-box position="0.21 0 0" width="0.04" height="0.26" depth="0.02" color="#f1faee" static-body></a-box>
+        
+      
     </a-scene>
   </body>
 </html>
-
